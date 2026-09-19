@@ -1,0 +1,18 @@
+# Cabeceras para Cloudflare Pages (alta-colina.com). GitHub Pages ignora este archivo.
+# Copiado de negocio/publicar/cevicheria-terminal-los-bulls-web/_headers el 2026-09-19.
+# OJO: functions/_middleware.js atrapa todas las rutas y, segun la doc de Cloudflare,
+# las reglas de _headers NO se aplican a respuestas que pasan por Pages Functions.
+# Si estas cabeceras no salen en `curl -sI https://alta-colina.com/`, hay que
+# ponerlas dentro del middleware.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/
+  Cache-Control: public, max-age=0, must-revalidate

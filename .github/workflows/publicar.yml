@@ -34,6 +34,17 @@ jobs:
           rm -rf vista-previa herramientas __pycache__ .github material/planos-de-clientes                  material/planos material/referencia-stock material/entrantes
           rm -f PLAN-REDISENO.md NOTAS-INTERNAS.md datos-proyecto.md direccion-de-arte.md                 README.md parcelas-VIEJO.json *.py *.docx
           find material -name 'LEE-ESTO.txt' -delete 2>/dev/null || true
+          # Esta copia (by0nder.github.io/alta-colina/) es un espejo del dominio
+          # real, alta-colina.com (Cloudflare Pages). Para que Google no la tome
+          # como duplicado, el HTML del ARTEFACTO sale con noindex; el del repo
+          # no se toca. Se quita la meta robots que traiga cada archivo y se
+          # inserta la nueva justo despues del charset. El canonical se deja tal
+          # cual: ya apunta a alta-colina.com.
+          for f in index.html 404.html libro-de-reclamaciones.html; do
+            sed -i '/<meta name="robots"/d' "$f"
+            sed -i 's|<meta charset="utf-8">|&\n<meta name="robots" content="noindex, nofollow">|' "$f"
+            grep -q '<meta name="robots" content="noindex, nofollow">' "$f" || { echo "ERROR: $f se quedo sin noindex"; exit 1; }
+          done
           echo "Queda para publicar:"; ls -1
 
       - uses: actions/configure-pages@v5
