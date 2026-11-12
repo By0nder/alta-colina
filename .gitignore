@@ -45,6 +45,7 @@ _*.png
 _*.npy
 _*.txt
 DONDE-QUEDAMOS.md
+LEEME.md
 .claude/
 
 # Las dos fichas de Ronivel: HECHAS, guardadas fuera del repo a proposito.
